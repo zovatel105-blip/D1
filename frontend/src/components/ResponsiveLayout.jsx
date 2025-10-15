@@ -17,15 +17,22 @@ const ResponsiveLayout = ({ children, onCreatePoll }) => {
   // Listen for window resize to update desktop detection
   useEffect(() => {
     const handleResize = () => {
-      setIsDesktop(window.innerWidth >= 1024);
+      const newIsDesktop = window.innerWidth >= 1024;
+      console.log('🖥️ Desktop detection:', newIsDesktop, 'Width:', window.innerWidth);
+      setIsDesktop(newIsDesktop);
     };
+    
+    // Check on mount
+    handleResize();
     
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
   
   // If desktop, show Coming Soon message
+  console.log('🖥️ isDesktop state:', isDesktop);
   if (isDesktop) {
+    console.log('✅ Showing ComingSoon component for desktop');
     return <ComingSoon />;
   }
   
